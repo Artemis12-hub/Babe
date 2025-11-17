@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour ma princesse ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #ffffff;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .love {
+    position: absolute;
+    color: #ff0000;
+    font-size: 28px;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeInOut 3s ease-in-out forwards;
+  }
+
+  @keyframes fadeInOut {
+    0%   { opacity: 0; transform: scale(0.5); }
+    40%  { opacity: 1; transform: scale(1); }
+    60%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.6); }
+  }
+
+  /* Bouton */
+  #btn {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 30px;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 12px #ff0000;
+    transition: 0.3s;
+  }
+
+  #btn:hover {
+    background-color: #ff3b3b;
+    transform: translateX(-50%) scale(1.1);
+    box-shadow: 0 0 20px #ff3b3b;
+  }
+
+  /* MESSAGE SECRET — VERSION PLUS VISIBILE */
+  #secret {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background-color: #ffffff;
+    padding: 45px 60px;
+    border-radius: 25px;
+    color: #292525;
+    font-size: 40px;
+    font-weight: 900;
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s ease-out;
+    
+    border: 5px solid #ff0000;
+    box-shadow: 0 0 35px #ff4d4d, 0 0 60px #ff1a1a;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #ff4d4d;
+  }
+</style>
+
+</head>
+<body>
+
+<div id="secret">Tu es la plus belle chose qui me soit arrivée ❤️</div>
+
+<button id="btn">Clique ici princesse ❤️</button>
+
+<script>
+  // Apparition du message secret
+  document.getElementById("btn").onclick = function() {
+    const s = document.getElementById("secret");
+    s.style.opacity = "1";
+    s.style.transform = "translate(-50%, -50%) scale(1)";
+  }
+
+  // Création des Je t'aime rouges
+  function createLove() {
+    let msg = document.createElement("div");
+    msg.className = "love";
+    msg.innerText = "Je t’aime  ❤️";
+
+    msg.style.left = Math.random() * (window.innerWidth - 150) + "px";
+    msg.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    msg.style.fontSize = (22 + Math.random() * 25) + "px";
+
+    document.body.appendChild(msg);
+    setTimeout(() => msg.remove(), 3000);
+  }
+
+  // Beaucoup de Je t'aime
+  setInterval(createLove, 100);
+</script>
+
+</body>
+</html>
